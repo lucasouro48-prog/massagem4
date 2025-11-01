@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-pt="Reservas" data-en="Reservations">Reservas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 data-pt="Agende sua Massagem" data-en="Book Your Massage">Agende sua Massagem</h1>
+  <p data-pt="Escolha sua técnica preferida e reserve seu horário."
+     data-en="Choose your favorite technique and book your time.">
+     Escolha sua técnica preferida e reserve seu horário.
+  </p>
+  <button id="translateBtn">🌎 Traduzir para Inglês</button>
+</header>
+
+<div class="page">
+  <form id="reservaForm">
+    <label data-pt="Nome:" data-en="Name:">Nome:</label><br>
+    <input type="text" id="nome" placeholder="Seu nome completo" required><br><br>
+
+    <label data-pt="Escolha a massagem:" data-en="Choose the massage:">Escolha a massagem:</label><br>
+    <select id="massagem" required>
+      <option value="">Selecione</option>
+      <option>Massagem Relaxante</option>
+      <option>Drenagem Linfática</option>
+      <option>Thai Yoga</option>
+      <option>Ventosa</option>
+      <option>Pedras Quentes</option>
+      <option>Terapêutica</option>
+      <option>Esportiva</option>
+      <option>Bambu Terapia</option>
+      <option>Quiropraxia</option>
+      <option>Velas Quentes</option>
+      <option>Reflexologia Lombar</option>
+    </select><br><br>
+
+    <label data-pt="Horário:" data-en="Time:">Horário:</label><br>
+    <input type="time" id="horario" required><br><br>
+
+    <button type="submit" class="back" data-pt="Reservar via WhatsApp" data-en="Book via WhatsApp">
+      Reservar via WhatsApp
+    </button>
+  </form>
+
+  <a href="index.html" class="back" data-pt="← Voltar" data-en="← Back">← Voltar</a>
+</div>
+
+<footer>
+  <p>© 2025 Sluza Massagens</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  const form = document.getElementById("reservaForm");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nome = document.getElementById("nome").value;
+    const massagem = document.getElementById("massagem").value;
+    const horario = document.getElementById("horario").value;
+
+    const mensagem = `Olá! Gostaria de reservar uma sessão de ${massagem} com ${nome} às ${horario}.`;
+    const url = `https://wa.me/5584991361446?text=${encodeURIComponent(mensagem)}`;
+    window.open(url, "_blank");
+  });
+</script>
+</body>
+</html>
